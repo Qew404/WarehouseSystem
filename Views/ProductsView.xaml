@@ -1,0 +1,64 @@
+<UserControl x:Class="WarehouseSystem.Views.ProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24">
+
+            <!-- Панель действий -->
+            <Border Style="{DynamicResource CardBorderStyle}">
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                        <TextBox Width="260" Text="Поиск товара..."/>
+                        <Button Content="➕ Добавить товар" Style="{DynamicResource PrimaryButtonStyle}"/>
+                        <Button Content="📥 Импорт" Style="{DynamicResource SecondaryButtonStyle}"/>
+                        <Button Content="📤 Экспорт" Style="{DynamicResource SecondaryButtonStyle}"/>
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center"
+                               Foreground="{DynamicResource SecondaryTextBrush}"
+                               Text="Всего товаров: 1 248"/>
+                </DockPanel>
+            </Border>
+
+            <!-- Фильтры -->
+            <Border Style="{DynamicResource CardBorderStyle}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Фильтры:" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <ComboBox Width="150" Margin="0,0,12,0">
+                        <ComboBoxItem Content="Все категории" IsSelected="True"/>
+                        <ComboBoxItem Content="Электроника"/>
+                        <ComboBoxItem Content="Одежда"/>
+                        <ComboBoxItem Content="Продукты"/>
+                    </ComboBox>
+                    <ComboBox Width="150" Margin="0,0,12,0">
+                        <ComboBoxItem Content="Все склады" IsSelected="True"/>
+                        <ComboBoxItem Content="Склад №1"/>
+                        <ComboBoxItem Content="Склад №2"/>
+                    </ComboBox>
+                    <ComboBox Width="150">
+                        <ComboBoxItem Content="Все статусы" IsSelected="True"/>
+                        <ComboBoxItem Content="В наличии"/>
+                        <ComboBoxItem Content="Мало"/>
+                        <ComboBoxItem Content="Нет в наличии"/>
+                    </ComboBox>
+                </StackPanel>
+            </Border>
+
+            <!-- Таблица товаров -->
+            <Border Style="{DynamicResource CardBorderStyle}" Padding="0">
+                <DataGrid Height="400">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Артикул" Width="100"/>
+                        <DataGridTextColumn Header="Наименование" Width="*"/>
+                        <DataGridTextColumn Header="Категория" Width="140"/>
+                        <DataGridTextColumn Header="Склад" Width="120"/>
+                        <DataGridTextColumn Header="Остаток" Width="80"/>
+                        <DataGridTextColumn Header="Цена" Width="100"/>
+                        <DataGridTextColumn Header="Статус" Width="100"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
